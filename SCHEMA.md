@@ -51,17 +51,29 @@ Conversations with any AI (or a human) are more valuable than video notes — th
 ---
 date: YYYY-MM-DD
 source: claude | chatgpt | gemini | human
-topics: [list of concepts discussed]
-wiki_pages: [wiki/concepts files this session touches]
+topics:
+  - concept-name          # plain slug, matches wiki filename
+wiki_pages:
+  - "[[page-name]]"       # Obsidian link to wiki/concepts/page-name.md
 anchor: one line — the concrete thing (screenshot, number, real example) that made it click
 ---
 
 ## Prior model (what I thought before)
 ## Gaps exposed
+- gap description → [[wiki-page#Exact Section Heading]]
 ## What made it click (the anchor)
 ## My mental model now (own words — no copy-paste from AI)
 ## Open threads
 ```
+
+**Linking rules:**
+- Each gap gets an inline `[[page#Section]]` link to the exact heading it touches
+- `wiki_pages` in frontmatter = page-level links (for graph view)
+- After filing a session, add a `## Sessions` block to each linked wiki page pointing back:
+  ```markdown
+  ## Sessions
+  - [[session-filename]] — Source — one line summary of what it clarified
+  ```
 
 The "My mental model now" section must be written by the human in their own words. That's the only thing that confirms understanding vs. illusion of understanding.
 
@@ -74,8 +86,11 @@ The "My mental model now" section must be written by the human in their own word
 ### When the user pastes a conversation transcript
 Ingest it as a session file:
 1. Create `queries/sessions/YYYY-MM-DD_[topic].md` using the session format above
-2. Identify which `wiki/` pages are affected — update or flag them
-3. Tell the user which "My mental model now" sections are blank and need their words
+2. Add inline `[[page#Section]]` links to each gap in the session file
+3. Add a `## Sessions` backlink block to each touched wiki page
+4. Add a row to the `## Sessions` table in `wiki/index.md`
+5. Increment the `💬 N` count in the Concepts table in `wiki/index.md` for each touched concept
+6. Tell the user which "My mental model now" sections are blank and need their words
 
 ### When quizzing
 - Check `queries/sessions/` for what's already been understood — don't repeat covered ground

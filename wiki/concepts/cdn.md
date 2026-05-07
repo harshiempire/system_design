@@ -73,6 +73,10 @@ The hardest problem in CDN land. Options:
 - [[load_balancers]] — CDN edges do L7 routing before traffic ever hits your load balancers
 - [[api_gateway]] — CDN terminates the connection; API gateway handles auth and routing after
 
+## Sessions
+- [[2026-05-07_cdn_tcp_tls_nginx]] — Claude — TLS termination vs file caching distinction; Postman timing proof (384ms vs 215ms)
+- [[2026-05-07_chatgpt_nginx_keepalive_tcp]] — ChatGPT — Two keep-alive pools (client↔nginx vs nginx↔upstream); live nginx config confirmed
+
 ## Open Questions
 - At what global user percentage does a CDN become mandatory vs. optional? Is 10% international users enough to justify the complexity?
 - How do CDNs handle WebSockets or gRPC streaming — protocols that require long-lived connections? Do the same latency benefits apply?

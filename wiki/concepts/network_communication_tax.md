@@ -140,6 +140,10 @@ Microservices are a tax nightmare from a physics perspective. If service A and s
 - [[back_pressure]] — what happens when network tax accumulates and queues fill
 - [[four_golden_signals]] — traffic and saturation signals catch network tax problems early
 
+## Sessions
+- [[2026-05-07_cdn_tcp_tls_nginx]] — Claude — NAT silent kill (350s); TCP/TLS handshake cost made concrete with eksaq.in Postman timing
+- [[2026-05-07_chatgpt_nginx_keepalive_tcp]] — ChatGPT — keepalive_timeout 65 found in live nginx.conf; nginx epoll architecture
+
 ## Open Questions
 - HTTP/2 multiplexing solves the connection-per-request problem. Does gRPC streaming solve the request-per-event problem (e.g., real-time updates)?
 - At what frequency of inter-service communication does it make sense to co-locate two microservices vs. keep them separate and use connection pooling?

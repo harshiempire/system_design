@@ -1,8 +1,17 @@
 ---
 date: 2026-05-07
 source: claude
-topics: [cdn, tcp, tls, nginx, keep-alive, nat, http]
-wiki_pages: [cdn.md, network_communication_tax.md]
+topics:
+  - "[[cdn]]"
+  - tcp
+  - tls
+  - nginx
+  - keep-alive
+  - nat
+  - http
+wiki_pages:
+  - "[[cdn]]"
+  - "[[network_communication_tax]]"
 anchor: eksaq.in Postman timing screenshots (fresh=384ms vs cached=215ms)
 ---
 
@@ -10,10 +19,10 @@ anchor: eksaq.in Postman timing screenshots (fresh=384ms vs cached=215ms)
 CDN = file/content cache. Handshake caching was not on the radar.
 
 ## Gaps exposed
-- "Cached handshake" in Postman means HTTP keep-alive — same open socket being reused, not a CDN thing
+- "Cached handshake" in Postman means HTTP keep-alive — same open socket being reused, not a CDN thing → [[cdn#TLS Termination at the Edge]]
 - nginx adds `Connection: keep-alive` automatically — not Express/app code
-- NAT Gateway silently drops idle TCP connections after ~350s — socket appears open on both ends but packets go nowhere (half-open connection)
-- CDN's primary win is terminating TLS close to the user, not caching files
+- NAT Gateway silently drops idle TCP connections after ~350s — socket appears open on both ends but packets go nowhere (half-open connection) → [[network_communication_tax#2. TCP Handshake (~1 RTT)]]
+- CDN's primary win is terminating TLS close to the user, not caching files → [[cdn#Why It Matters]] [[network_communication_tax#CDN = Caching the Handshake]]
 
 ## What made it click (the anchor)
 Postman timing on two real eksaq.in requests:
