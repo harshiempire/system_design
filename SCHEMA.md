@@ -28,7 +28,8 @@ experiments/
   design_attempts/      # your first attempt at designing a system
   redesigns/            # revised version after critique
 
-queries/         # Q&A sessions filed back — questions you asked, answers, and what they revealed about your gaps
+queries/
+  sessions/      # conversation learning sessions (Claude, ChatGPT, any AI, or human)
 ```
 
 ## Conventions for Wiki Files
@@ -41,6 +42,56 @@ Every file in wiki/ should have:
 - **Common mistakes** — what people get wrong
 - **Connections** — links to related wiki files
 - **Open questions** — things still unclear or worth digging into
+
+## Session File Format
+
+Conversations with any AI (or a human) are more valuable than video notes — they expose *your specific gaps*, not generic knowledge. File them in `queries/sessions/YYYY-MM-DD_[topic].md`.
+
+```markdown
+---
+date: YYYY-MM-DD
+source: claude | chatgpt | gemini | human
+topics: [list of concepts discussed]
+wiki_pages: [wiki/concepts files this session touches]
+anchor: one line — the concrete thing (screenshot, number, real example) that made it click
+---
+
+## Prior model (what I thought before)
+## Gaps exposed
+## What made it click (the anchor)
+## My mental model now (own words — no copy-paste from AI)
+## Open threads
+```
+
+The "My mental model now" section must be written by the human in their own words. That's the only thing that confirms understanding vs. illusion of understanding.
+
+## Instructions for Any AI Working in This Repo
+
+### Before answering a system design question
+1. Check `wiki/concepts/` for an existing page — anchor your answer to it, point out gaps
+2. Check `queries/sessions/` for prior conversations on the topic — don't re-explain things already understood, build on them
+
+### When the user pastes a conversation transcript
+Ingest it as a session file:
+1. Create `queries/sessions/YYYY-MM-DD_[topic].md` using the session format above
+2. Identify which `wiki/` pages are affected — update or flag them
+3. Tell the user which "My mental model now" sections are blank and need their words
+
+### When quizzing
+- Check `queries/sessions/` for what's already been understood — don't repeat covered ground
+- Use real examples from the user's own system (eksaq.in, HPC platform, ECS/RabbitMQ stack) as anchors wherever possible
+- After the quiz, note what was tested and what gaps showed up — either in the session file or quiz journal
+
+### When ingesting a raw video or article
+1. Save transcript to `raw/`
+2. Create or update relevant `wiki/concepts/` pages
+3. Update `wiki/index.md`
+4. Flag any contradictions with existing wiki pages
+
+### Tone
+- Direct, no flattery
+- Use the user's real system as examples wherever possible — abstract explanations without anchors don't stick
+- If a concept connects to something in their HPC/eksaq.in codebase, say so explicitly
 
 ## Workflows
 
@@ -55,25 +106,27 @@ Every file in wiki/ should have:
 3. Sunday: 15-min review using `goals/weekly_review.md` template
 
 ### Ingest a new source
-1. Save transcript/article to `raw/`
-2. Tell Claude: "Ingest `raw/videos/video_name.md` — update the wiki. Create or update any relevant concept/pattern pages. Update `wiki/index.md`. Flag any contradictions with existing wiki pages."
+Save transcript/article to `raw/`, then tell the AI:
+> "Ingest `raw/videos/video_name.md` — update the wiki. Create or update any relevant concept/pattern pages. Update `wiki/index.md`. Flag any contradictions with existing wiki pages."
+
+### Ingest a conversation
+Paste the conversation, then tell the AI:
+> "Ingest this conversation — file it as a session in `queries/sessions/`, identify which wiki pages it touches, and tell me what's blank in 'My mental model now'."
 
 ### Query the wiki
-Tell Claude: "Search the wiki and answer: [your question]"
-Then: "File the answer as a query in `queries/`"
+> "Search the wiki and answer: [your question]. File the answer as a session in `queries/sessions/`."
 
 ### Lint the wiki
-Tell Claude: "Lint the wiki — find shallow articles, missing connections, contradictions, and generate 5 questions I should be able to answer but probably can't."
+> "Lint the wiki — find shallow articles, missing connections, contradictions, and generate 5 questions I should be able to answer but probably can't."
 
 ### Test your understanding
-Tell Claude: "Pick a concept from the wiki I've marked as understood. Quiz me on it — ask me to explain it from scratch, then compare my answer to the wiki and tell me what I got wrong or shallow."
+> "Pick a concept from the wiki. Quiz me — ask me to explain it from scratch, then compare my answer to the wiki and tell me what I got wrong or shallow."
 
 ### Do a design experiment
 1. Pick a system from `experiments/EXPERIMENTS.md` (start with Level 1)
 2. Set a 30-min timer. Write your design in `experiments/design_attempts/design_[system]_v1.md`
-3. Tell Claude: "Critique this design. Where will it break? What did I miss?"
+3. Tell the AI: "Critique this design. Where will it break? What did I miss?"
 4. Revise in `experiments/redesigns/design_[system]_v2.md`
-5. Add "When I used this" to any wiki articles you applied
 
 ## Understanding vs. Illusion of Understanding
 
@@ -83,4 +136,4 @@ You actually understand something when you can:
 3. Explain the trade-offs and when NOT to use it
 4. Connect it to at least two other concepts
 
-Feeling like you understand after watching a video is not the same thing. Use the quiz workflow above to find out.
+Feeling like you understand after watching a video is not the same thing. Use the quiz workflow to find out.
